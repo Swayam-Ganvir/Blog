@@ -41,14 +41,7 @@ export default function UserLayout({ children }) {
         <div className="h-full px-4 py-6 overflow-y-auto">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">User Panel</h2>
           <ul className="space-y-4 font-medium">
-            <li>
-              <Link
-                href="/user"
-                className="block p-2 rounded hover:bg-gray-200 dark:text-white dark:hover:bg-gray-700"
-              >
-                Dashboard
-              </Link>
-            </li>
+            
             <li>
               <Link
                 href="/userPanel/allblog"

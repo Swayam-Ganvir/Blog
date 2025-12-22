@@ -1,17 +1,5 @@
-import React from 'react'
+import { redirect } from "next/navigation";
 
-import UserLayout from "@/components/UserLayout"
-
-export default function page() {
-  return (
-    <>
-
-        <UserLayout>
-
-            <h1>hi</h1>
-
-        </UserLayout>
-
-    </>
-  )
+export default function Page() {
+  redirect("/userPanel/allblog");
 }

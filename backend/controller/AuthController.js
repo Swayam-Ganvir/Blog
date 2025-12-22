@@ -117,17 +117,7 @@ export const allBlogs = async (req, res) => {
 
 }
 
-// export const allusers = async (req, res) => {
 
-//     try {
-//         const alluser = await userRegister.find({})
-//         res.status(200).json(alluser)
-//     } catch (err) {
-//         console.log("Error fetching users : ".error.message)
-//         res.status(500).json({ error: "Failed to fetch Users" })
-//     }
-
-// }
 
 export const getBlogById = async (req, res) => {
     const { id } = req.params
