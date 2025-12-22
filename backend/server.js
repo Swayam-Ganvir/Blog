@@ -1,30 +1,40 @@
-import express, { json } from 'express';
-import Authrouter from './routes/Authroutes.js';
-import cors from 'cors';
-import { dbConnect } from './config/db.js';
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+
+import Authrouter from "./routes/Authroutes.js";
+import connectDB from "./config/db.js";
+
+dotenv.config(); 
 
 const app = express();
-const port = 8000;
+const PORT = process.env.PORT || 5000;
 
+/* Middleware */
+app.use(express.json());
 
-app.use(json());
+app.use(
+  cors({
+    credentials: true,
+    origin: "http://localhost:3000", 
+    methods: ["GET", "POST", "PUT", "DELETE"],
+  })
+);
 
-
-const corsSystem = {
-  credentials: true,
-  origin: "http://localhost:3000",
-  methods: ["POST", "PUT", "GET", "DELETE"]
-};
-
-
-app.use(cors(corsSystem));
+/* Routes */
 app.use("/api/auth", Authrouter);
 app.use("/uploads", express.static("uploads"));
 
-dbConnect().then(() => {
-    app.listen(port, () => {
-        console.log(`Server running at http://localhost:${port}`);
-      });
-})
+/* Start server ONLY after DB connects */
+const startServer = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error.message);
+  }
+};
 
-
+startServer();
