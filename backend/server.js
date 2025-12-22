@@ -15,11 +15,15 @@ app.use(express.json());
 
 app.use(
   cors({
+    origin: [
+      "http://localhost:3000",                 // for local development
+      "https://dynamic-mermaid-63f13d.netlify.app" // production frontend
+    ],
     credentials: true,
-    origin: "http://localhost:3000", 
     methods: ["GET", "POST", "PUT", "DELETE"],
   })
 );
+
 
 /* Routes */
 app.use("/api/auth", Authrouter);
