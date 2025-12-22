@@ -22,7 +22,7 @@ export default function Page() {
   useEffect(() => {
     const fetchCount = async () => {
       try {
-        const res = await axios.get("http://localhost:8000/api/auth/admin");
+        const res = await axios.get("https://blog-backend-m61b.onrender.com/api/auth/admin");
         setCountblogs(res.data.countblogs);
         setCountusers(res.data.countusers);
       } catch (err) {
@@ -32,7 +32,7 @@ export default function Page() {
 
     const fetchUsers = async () => {
       try {
-        const res = await axios.get("http://localhost:8000/api/auth/allUsers");
+        const res = await axios.get("https://blog-backend-m61b.onrender.com/api/auth/allUsers");
         setUsers(res.data);
       } catch (err) {
         console.log(err);
@@ -48,7 +48,7 @@ export default function Page() {
     if (!confirmDelete) return;
 
     try {
-      await axios.post("http://localhost:8000/api/auth/deleteUser", {
+      await axios.post("https://blog-backend-m61b.onrender.com/api/auth/deleteUser", {
         _id: id,
       });
       // Refresh the user list after deletion

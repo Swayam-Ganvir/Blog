@@ -32,7 +32,7 @@ export default function Page() {
       }
 
       try {
-        const res = await axios.get("http://localhost:8000/api/auth/allblogs", {
+        const res = await axios.get("https://blog-backend-m61b.onrender.com/api/auth/allblogs", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -57,7 +57,7 @@ export default function Page() {
 
     try {
       await axios.post(
-        "http://localhost:8000/api/auth/deleteBlog",
+        "https://blog-backend-m61b.onrender.com/api/auth/deleteBlog",
         {
           _id: id,
         },
@@ -97,7 +97,7 @@ export default function Page() {
 
     try {
       await axios.post(
-        "http://localhost:8000/api/auth/editBlog",
+        "https://blog-backend-m61b.onrender.com/api/auth/editBlog",
         {
           _id: editBlog._id,
           ...formData,
@@ -141,7 +141,7 @@ export default function Page() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const res = await axios.get("http://localhost:8000/api/auth/categories");
+        const res = await axios.get("https://blog-backend-m61b.onrender.com/api/auth/categories");
         setCategories(res.data);
       } catch (err) {
         console.error("Failed to fetch categories:", err);

@@ -26,7 +26,7 @@ export default function Navbar() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const res = await axios.get("http://localhost:8000/api/auth/categories");
+        const res = await axios.get("https://blog-backend-m61b.onrender.com/api/auth/categories");
         setCategories(res.data);
       } catch (err) {
         console.error("Failed to fetch categories:", err);

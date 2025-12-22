@@ -64,7 +64,7 @@ export default function BlogCard() {
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        const res = await axios.get("http://localhost:8000/api/auth/allblogs");
+        const res = await axios.get("https://blog-backend-m61b.onrender.com/api/auth/allblogs");
         setBlogs(res.data);
       } catch (err) {
         setError("Failed to load blogs.");
@@ -79,7 +79,7 @@ export default function BlogCard() {
 
   const handleLearnMore = async (id) => {
     try {
-      await axios.put(`http://localhost:8000/api/auth/blog/${id}/view`);
+      await axios.put(`https://blog-backend-m61b.onrender.com/api/auth/blog/${id}/view`);
     } catch (err) {
       console.log("Failed to increase view count", err);
     } finally {

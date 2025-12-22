@@ -43,7 +43,7 @@ export default function AddBlogPage() {
       return;
     }
     try {
-      const res = await axios.post("http://localhost:8000/api/auth/addBlog", formData, {
+      const res = await axios.post("https://blog-backend-m61b.onrender.com/api/auth/addBlog", formData, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

@@ -11,7 +11,7 @@ export default function TrendingPage() {
   useEffect(() => {
     const fetchTrendingBlogs = async () => {
       try {
-        const res = await axios.get("http://localhost:8000/api/auth/trending");
+        const res = await axios.get("https://blog-backend-m61b.onrender.com/api/auth/trending");
         setTrendingBlogs(res.data);
       } catch (err) {
         console.error("Error fetching trending blogs");
@@ -24,7 +24,7 @@ export default function TrendingPage() {
 
   const handleLearnMore = async (id) => {
     try {
-      await axios.put(`http://localhost:8000/api/auth/blog/${id}/view`);
+      await axios.put(`https://blog-backend-m61b.onrender.com/api/auth/blog/${id}/view`);
     } catch (err) {
       console.error("Failed to increase view count", err);
     } finally {

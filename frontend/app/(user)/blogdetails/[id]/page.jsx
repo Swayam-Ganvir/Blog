@@ -18,7 +18,7 @@ export default function Page() {
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const res = await axios.get(`http://localhost:8000/api/auth/blog/${id}`);
+        const res = await axios.get(`https://blog-backend-m61b.onrender.com/api/auth/blog/${id}`);
         setBlog(res.data);
         setComments(res.data.comment || []);
       } catch (err) {
@@ -35,7 +35,7 @@ export default function Page() {
     const fetchAuthor = async () => {
       if (blog?.userId) {
         try {
-          const res = await axios.get(`http://localhost:8000/api/auth/getUserName/${blog.userId}`);
+          const res = await axios.get(`https://blog-backend-m61b.onrender.com/api/auth/getUserName/${blog.userId}`);
           setAuthorName(res.data.username);
         } catch (err) {
           console.error("Failed to fetch author name", err);
@@ -54,7 +54,7 @@ export default function Page() {
     }
 
     try {
-      await axios.post(`http://localhost:8000/api/auth/blog/${id}/comment`, {
+      await axios.post(`https://blog-backend-m61b.onrender.com/api/auth/blog/${id}/comment`, {
         username,
         text,
       });
@@ -107,7 +107,7 @@ export default function Page() {
                 className="mt-4"
               >
                 <img
-                  src={`http://localhost:8000${blog.image}`}
+                  src={`https://blog-backend-m61b.onrender.com${blog.image}`}
                   alt="Blog"
                   className="rounded-lg border border-gray-700 object-cover max-h-[250px] w-full"
                 />

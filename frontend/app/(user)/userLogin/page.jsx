@@ -20,7 +20,7 @@ export default function Page() {
     setSuccess("");
 
     try {
-      const res = await axios.post("http://localhost:8000/api/auth/userLogin", formData);
+      const res = await axios.post("https://blog-backend-m61b.onrender.com/api/auth/userLogin", formData);
       const { token } = res.data;
 
       localStorage.setItem("token", token);

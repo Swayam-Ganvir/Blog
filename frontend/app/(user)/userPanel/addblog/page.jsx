@@ -59,7 +59,7 @@ export default function AddUserBlogPage() {
     blogData.append("image", formData.image);
 
     try {
-      const res = await axios.post("http://localhost:8000/api/auth/addBlog", blogData, {
+      const res = await axios.post("https://blog-backend-m61b.onrender.com/api/auth/addBlog", blogData, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",

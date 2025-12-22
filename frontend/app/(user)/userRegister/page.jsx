@@ -27,7 +27,7 @@ export default function Page() {
         }
 
         try {
-            await axios.post("http://localhost:8000/api/auth/userRegister", {
+            await axios.post("https://blog-backend-m61b.onrender.com/api/auth/userRegister", {
                 username: formData.username,
                 email: formData.email,
                 password: formData.password,

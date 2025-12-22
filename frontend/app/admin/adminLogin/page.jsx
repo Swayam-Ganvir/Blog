@@ -14,7 +14,7 @@ export default function Page() {
 
         try {
 
-            const res = await axios.post("http://localhost:8000/api/auth/adminLogin", {
+            const res = await axios.post("https://blog-backend-m61b.onrender.com/api/auth/adminLogin", {
                 username: userName,
                 password: password,
             })

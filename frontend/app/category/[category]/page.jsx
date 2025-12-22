@@ -40,7 +40,7 @@ export default function CategoryPage() {
     const fetchBlogs = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:8000/api/auth/blogs/category/${category}`
+          `https://blog-backend-m61b.onrender.com/api/auth/blogs/category/${category}`
         );
         setBlogs(res.data);
       } catch (error) {
@@ -55,7 +55,7 @@ export default function CategoryPage() {
 
   const handleLearnMore = async (id) => {
     try {
-      await axios.put(`http://localhost:8000/api/auth/blog/${id}/view`);
+      await axios.put(`https://blog-backend-m61b.onrender.com/api/auth/blog/${id}/view`);
     } catch (err) {
       console.error("Failed to increase view count", err);
     } finally {
